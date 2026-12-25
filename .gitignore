@@ -18,3 +18,4 @@ backup/
 *.bak
 *_backup.py
 *_old.py
+*.backup
