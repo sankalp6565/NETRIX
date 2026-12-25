@@ -1,0 +1,308 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NETRIX | Network Intelligence System</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">N</div>
+            <div>
+                <h2>NETRIX</h2>
+                <span>NETWORK INTELLIGENCE</span>
+            </div>
+        </div>
+
+        <div class="nav-section">
+            <p class="nav-heading">MAIN MENU</p>
+
+            <a href="#" class="nav-link active">
+                <span>◈</span> Dashboard
+            </a>
+
+            <a href="#traffic" class="nav-link">
+                <span>⌁</span> Network Traffic
+            </a>
+
+            <a href="#protocols" class="nav-link">
+                <span>▤</span> Protocol Analytics
+            </a>
+
+            <a href="#security" class="nav-link">
+                <span>⬡</span> Threat Detection
+            </a>
+
+            <a href="#alerts" class="nav-link">
+                <span>♧</span> Security Alerts
+            </a>
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="system-status">
+                <span class="status-dot"></span>
+                <div>
+                    <strong>System Status</strong>
+                    <p id="system-status">Not Connected</p>
+                </div>
+            </div>
+
+            <div class="version">NETRIX v2.0.0</div>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div>
+                <p class="breadcrumb">OVERVIEW / DASHBOARD</p>
+                <h1>Network Dashboard</h1>
+                <p class="subtitle">Real-time network intelligence and security monitoring.</p>
+            </div>
+
+            <div class="topbar-right">
+                <div class="live-indicator">
+                    <span class="status-dot"></span>
+                    <span id="connection-label">DISCONNECTED</span>
+                </div>
+
+                <div class="profile">
+                    <div class="profile-avatar">N</div>
+                    <div>
+                        <strong>NETRIX ADMIN</strong>
+                        <p>Security Operator</p>
+                    </div>
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- CONTROL PANEL -->
+        <section class="control-panel">
+
+            <div>
+                <h3>Monitoring Controls</h3>
+                <p>Select your network interface to begin monitoring.</p>
+            </div>
+
+            <div class="controls">
+                <select id="interface-select">
+                    <option value="">Select Interface</option>
+                </select>
+
+                <button id="start-btn" class="btn-primary">
+                    ▶ Start Monitoring
+                </button>
+
+                <button id="stop-btn" class="btn-danger" disabled>
+                    ■ Stop
+                </button>
+            </div>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Total Packets</span>
+                    <span class="stat-icon cyan">◈</span>
+                </div>
+                <h2 id="total-packets">--</h2>
+                <p>Captured network packets</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Total Data</span>
+                    <span class="stat-icon purple">▤</span>
+                </div>
+                <h2 id="total-bytes">--</h2>
+                <p>Total captured bytes</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Current PPS</span>
+                    <span class="stat-icon green">⌁</span>
+                </div>
+                <h2 id="current-pps">--</h2>
+                <p>Packets per second</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Security Alerts</span>
+                    <span class="stat-icon red">⚠</span>
+                </div>
+                <h2 id="total-alerts">--</h2>
+                <p>Generated detection alerts</p>
+            </div>
+
+        </section>
+
+
+        <!-- TRAFFIC CHART -->
+        <section class="content-grid">
+
+            <div class="panel traffic-panel" id="traffic">
+
+                <div class="panel-header">
+                    <div>
+                        <h3>Network Traffic Analysis</h3>
+                        <p>Live packet activity</p>
+                    </div>
+
+                    <span class="chart-tag">PACKETS / SEC</span>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="trafficChart"></canvas>
+                </div>
+
+            </div>
+
+
+            <!-- PROTOCOL ANALYTICS -->
+            <div class="panel protocol-panel" id="protocols">
+
+                <div class="panel-header">
+                    <div>
+                        <h3>Protocol Distribution</h3>
+                        <p>Network protocol analysis</p>
+                    </div>
+                </div>
+
+                <div class="chart-container doughnut-container">
+                    <canvas id="protocolChart"></canvas>
+                </div>
+
+                <div class="protocol-legend" id="protocol-legend">
+                    <p>Waiting for monitoring data...</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SECURITY AND ALERTS -->
+        <section class="content-grid lower-grid">
+
+            <div class="panel" id="security">
+
+                <div class="panel-header">
+                    <div>
+                        <h3>Security Intelligence</h3>
+                        <p>Detection engine status</p>
+                    </div>
+
+                    <span class="status-badge">STANDBY</span>
+                </div>
+
+                <div class="security-list">
+
+                    <div class="security-item">
+                        <div class="security-icon">◈</div>
+                        <div>
+                            <strong>Packet Capture</strong>
+                            <p>Scapy monitoring engine</p>
+                        </div>
+                        <span class="engine-status">OFFLINE</span>
+                    </div>
+
+                    <div class="security-item">
+                        <div class="security-icon">⌁</div>
+                        <div>
+                            <strong>Traffic Analyzer</strong>
+                            <p>Protocol and bandwidth analysis</p>
+                        </div>
+                        <span class="engine-status">OFFLINE</span>
+                    </div>
+
+                    <div class="security-item">
+                        <div class="security-icon">⚠</div>
+                        <div>
+                            <strong>DoS Detection</strong>
+                            <p>Abnormal traffic detection</p>
+                        </div>
+                        <span class="engine-status">OFFLINE</span>
+                    </div>
+
+                    <div class="security-item">
+                        <div class="security-icon">⬡</div>
+                        <div>
+                            <strong>DDoS Detection</strong>
+                            <p>Distributed traffic analysis</p>
+                        </div>
+                        <span class="engine-status">OFFLINE</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ALERTS -->
+            <div class="panel" id="alerts">
+
+                <div class="panel-header">
+                    <div>
+                        <h3>Recent Security Alerts</h3>
+                        <p>Latest detection events</p>
+                    </div>
+
+                    <span class="alert-count" id="alert-count">0</span>
+                </div>
+
+                <div class="alerts-container" id="alerts-container">
+
+                    <div class="empty-alert">
+                        <div>✓</div>
+                        <strong>No alerts available</strong>
+                        <p>Security events will appear here when monitoring is connected.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <span>© 2026 NETRIX NETWORK INTELLIGENCE SYSTEM</span>
+            <span>SECURE MONITORING ENVIRONMENT</span>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+</body>
+</html>
